@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # A "Release LSPatch v…" commit is cut straight to a v* tag, which builds and publishes it. Skip
     # its redundant master-push build entirely so the same code never builds (or canaries) twice.
     if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/master' && startsWith(github.event.head_commit.message, 'Release LSPatch v')) }}
